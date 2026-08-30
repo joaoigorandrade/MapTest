@@ -63,18 +63,9 @@ enum MapChannelRegistry {
         channels[id] = channel
         return channel
     }
-
-    /// Drops a channel — or all of them — so previews and tests start from a clean map.
-    static func reset(_ id: MapChannelID? = nil) {
-        if let id {
-            channels[id] = nil
-        } else {
-            channels.removeAll()
-        }
-    }
 }
 
-extension MKCoordinateRegion {
+nonisolated extension MKCoordinateRegion {
     /// The region's north–south bounds.
     var latitudeRange: ClosedRange<CLLocationDegrees> {
         let inset = span.latitudeDelta / 2

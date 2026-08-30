@@ -22,11 +22,11 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     /// Asks for permission if it hasn't been decided yet, and starts updates once it is granted.
     func requestAuthorization() {
-        guard manager.authorizationStatus != .notDetermined else {
+        if manager.authorizationStatus == .notDetermined {
             manager.requestWhenInUseAuthorization()
-            return
+        } else {
+            startUpdatingIfAuthorized()
         }
-        startUpdatingIfAuthorized()
     }
 
     private func startUpdatingIfAuthorized() {

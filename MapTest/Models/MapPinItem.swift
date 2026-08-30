@@ -5,12 +5,12 @@
 
 import CoreLocation
 
-enum PinImage: Hashable, Sendable {
+nonisolated enum PinImage: Hashable, Sendable {
     case asset(String)
     case symbol(String)
 }
 
-struct MapPinItem: Identifiable, Hashable, Sendable {
+nonisolated struct MapPinItem: Identifiable, Hashable, Sendable {
     let id: Int
     let image: PinImage
     let latitude: CLLocationDegrees
